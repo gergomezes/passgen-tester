@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator & Tester</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <div class="container">
+        <div class="header-controls">
+            <div class="control-group">
+                <button id="themeToggle" class="control-btn">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+                <button id="languageToggle" class="control-btn">
+                    <i class="fas fa-language"></i> EN
+                </button>
+            </div>
+        </div>
+
+        <header>
+            <h1><i class="fas fa-lock"></i> <span data-i18n="title">Password Generator & Tester</span></h1>
+            <p class="subtitle" data-i18n="subtitle">Create secure passwords and test their strength against various attacks</p>
+        </header>
+
+        <div class="app-grid">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-key"></i> <span data-i18n="generator">Password Generator</span></h2>
+                
+                <div class="form-group">
+                    <label for="length" data-i18n="length">Length:</label>
+                    <div class="slider-container">
+                        <span class="slider-value" id="lengthValue">12</span>
+                        <input type="range" id="length" min="4" max="32" value="12">
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase" data-i18n="uppercase">Uppercase (A-Z)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase" data-i18n="lowercase">Lowercase (a-z)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers" data-i18n="numbers">Numbers (0-9)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="special" checked>
+                        <label for="special" data-i18n="special">Special (!@#$%)</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="generate" class="btn-primary">
+                        <i class="fas fa-bolt"></i> <span data-i18n="generate">Generate Password</span>
+                    </button>
+                </div>
+
+                <div class="password-display" id="passwordDisplay">
+                    <span data-i18n="clickGenerate">Click "Generate Password"</span>
+                    <button class="copy-btn" id="copyBtn"><i class="fas fa-copy"></i> <span data-i18n="copy">Copy</span></button>
+                </div>
+
+                <div class="export-buttons">
+                    <button id="exportTxt" class="btn-secondary">
+                        <i class="fas fa-file-alt"></i> <span data-i18n="exportTxt">Export TXT</span>
+                    </button>
+                    <button id="exportCsv" class="btn-secondary">
+                        <i class="fas fa-file-csv"></i> <span data-i18n="exportCsv">Export CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-shield-alt"></i> <span data-i18n="tester">Password Tester</span></h2>
+                
+                <div class="form-group">
+                    <label for="testPassword" data-i18n="testPassword">Test Password</label>
+                    <input type="text" id="testPassword" class="password-input" placeholder="Enter or paste password to test">
+                </div>
+
+                <button id="testStrength" class="btn-primary">
+                    <i class="fas fa-vial"></i> <span data-i18n="testStrength">Test Strength</span>
+                </button>
+
+                <div class="strength-meter">
+                    <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <div class="strength-text" id="strengthText" data-i18n="enterPassword">Enter password to test</div>
+
+                <h3 class="section-subtitle" data-i18n="regexCheck">Regex Pattern Check</h3>
+                <div class="regex-patterns" id="regexPatterns">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-clock"></i> <span data-i18n="crackTime">Time to Crack Password</span></h2>
+            <div class="time-to-crack-grid" id="crackTimes">
+            </div>
+        </div>
+
+        <footer>
+            <p data-i18n="footer">Password Generator & Tester © 2023 | Secure your data with strong passwords</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
